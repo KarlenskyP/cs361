@@ -1,5 +1,4 @@
-(* Topic 01: expressions, values, simple types, functions, recursion, evaluation.
-    *)
+(* Topic 01: expressions, values, simple types, functions, recursion, evaluation. *)
 
 (* Binding names to values (slide 16) *)
 val three = 3;
@@ -24,6 +23,5 @@ fun gcd(m,n):int =
 (* Slide 7: f(x,y) = x^2 + y + 1.5 *)
 fun f(x,y) = x*x+y+1.5;
 
-(* Slide 21: SML is eager (call-by-value). The argument is evaluated
-   even though constOne never uses it. *)
+(* Slide 21: SML is call by value *)
 fun constOne(x) = 1;
