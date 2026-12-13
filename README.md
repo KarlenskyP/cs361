@@ -1,6 +1,6 @@
 # CS 361: SML and Prolog Homework
 
-# All SML and Prolog code from the lecture slides and automated tests with logged results as proof
+### All SML and Prolog code from the lecture slides and automated tests with logged results as proof
 
 ## SML (`sml/`)
 
