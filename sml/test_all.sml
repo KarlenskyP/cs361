@@ -1,7 +1,5 @@
-(* test_all.sml - every SML test in one file.
-   Put this file in the same folder as 01_basics.sml ... 07_binary_trees.sml.
-   Run from that folder:   sml test_all.sml < /dev/null *)
-(* Tiny test harness: check / raises / near / summary. *)
+(* test_all.sml - every SML test in one file. *)
+
 val passed = ref 0;
 val failed = ref 0;
 
@@ -37,7 +35,7 @@ fun summary () =
    OS.Process.exit (if !failed = 0 then OS.Process.success
                     else OS.Process.failure));
 
-(* ---------- 01_basics ---------- *)
+(*  01_basics  *)
 use "01_basics.sml";
 section "01 basics: values, functions, recursion, evaluation";
 check "3+2 = 5" (3+2 = 5);
@@ -78,7 +76,7 @@ raises "eager evaluation: unused argument is still evaluated"
   (fn () => constOne (raise Fail "boom"));
 check "constOne 5 = 1" (constOne 5 = 1);
 
-(* ---------- 02_tuples ---------- *)
+(*  02_tuples  *)
 use "02_tuples.sml";
 section "02 tuples";
 check "#1 t1 = 1" (#1 t1 = 1);
@@ -92,7 +90,7 @@ check "#2 t3 = 8.0" (Real.==(#2 t3, 8.0));
 check "#3 t3 = nine" (#3 t3 = "nine");
 check "int tuples compare with =" ((1,2) = (1,2) andalso not ((1,2) = (2,3)));
 
-(* ---------- 03_lists ---------- *)
+(*  03_lists  *)
 use "03_lists.sml";
 section "03 lists";
 check "hd [1,2,3] = 1" (hd [1,2,3] = 1);
@@ -145,10 +143,8 @@ check "reverse_if agrees with built-in rev"
   (List.all (fn l => reverse_if l = rev l) samples);
 check "length (reverse_if l) = length l"
   (List.all (fn l => length (reverse_if l) = length l) samples);
-(* Not testable at run time: [1.2] = [1.2] and reverse_if on reals are
-   COMPILE errors (real is not an equality type) - see slide 36. *)
 
-(* ---------- 04_pattern_matching ---------- *)
+(*  04_pattern_matching  *)
 use "04_pattern_matching.sml";
 section "04 pattern matching";
 check "reverse_pat [1,2,3] = [3,2,1]" (reverse_pat [1,2,3] = [3,2,1]);
@@ -170,7 +166,7 @@ check "reverse1 on strings" (reverse1 ["a","b","c"] = ["c","b","a"]);
 check "reverse1 nil" (reverse1 ([]:int list) = []);
 check "reverse1 agrees with rev" (List.all (fn l => reverse1 l = rev l) samples);
 
-(* ---------- 05_higher_order ---------- *)
+(*  05_higher_order  *)
 use "05_higher_order.sml";
 section "05 higher-order and curried functions";
 check "square 7 = 49" (square 7 = 49);
@@ -193,7 +189,7 @@ check "powersOf10 3 = 1000" (powersOf10 3 = 1000);
 check "apply powersOf3 [0,1,2,3] = [1,3,9,27]"
   (apply(powersOf3,[0,1,2,3]) = [1,3,9,27]);
 
-(* ---------- 06_datatypes ---------- *)
+(*  06_datatypes  *)
 use "06_datatypes.sml";
 section "06 datatypes: Nat";
 val nums = [0,1,2,3,4,5,6];
@@ -218,10 +214,10 @@ check "plus is commutative on grid"
 check "times by Zero is Zero" (times (intnat 5) Zero = Zero);
 check "plus Zero n = n" (plus Zero (intnat 4) = intnat 4);
 
-(* ---------- 07_binary_trees ---------- *)
+(*  07_binary_trees  *)
 use "07_binary_trees.sml";
 section "07 binary trees";
-(* lookup (slide 49) *)
+(* lookup *)
 check "lookup(Tree,6) = true" (lookup(Tree,6));
 check "lookup(Tree,1) = false" (not (lookup(Tree,1)));
 check "lookup(Tree,9) = false" (not (lookup(Tree,9)));
@@ -231,7 +227,7 @@ check "lookup(Tree1,3)" (lookup(Tree1,3));
 check "lookup(Tree3,12)" (lookup(Tree3,12));
 check "lookup(Tree3,5) = false" (not (lookup(Tree3,5)));
 
-(* subtrees and label (slide 53) *)
+(* subtrees and label *)
 check "label Tree = 2" (label Tree = 2);
 check "label Tree1 = 3" (label Tree1 = 3);
 check "left_subtree Tree = btempty" (left_subtree Tree = btempty);
@@ -252,7 +248,7 @@ check "inorder Tree3 = [4,7,12]" (inorder Tree3 = [4,7,12]);
 check "preorder Tree2 = [5,1]" (preorder Tree2 = [5,1]);
 check "postorder Tree1 = [3]" (postorder Tree1 = [3]);
 
-(* traversals on the expression tree (slides 51-52) *)
+(* traversals on the expression tree *)
 check "inorder Expression"
   (inorder Expression = ["2","+","5","*","3","*","4","+","1","*","6"]);
 check "preorder Expression"
