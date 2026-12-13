@@ -1,5 +1,5 @@
 % Topic 04: logic program with variables (British royal family).
-% Source: Prolog slides 21, 22, 27, 28.   p(X,Y): X is a parent of Y.
+% p(X,Y): X is a parent of Y.
 % g(X,Y): X is a grandparent of Y.
 :- module(family, [p/2, g/2]).
 

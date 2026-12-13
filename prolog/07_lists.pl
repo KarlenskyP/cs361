@@ -1,4 +1,4 @@
-% Topic 07: list processing.  Source: Prolog slides 38-40.
+% Topic 07: list processing.  
 % member/2 and append/3 also exist in library(lists); the local versions
 % below are the slides' definitions and shadow the library inside this module.
 % append1/3 is the slide's second name for append (slide 40 has a typo:

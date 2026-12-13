@@ -1,5 +1,4 @@
 % Topic 06: who talks with whom (unification, evaluation, backtracking).
-% Source: Prolog slides 34, 36, 37.
 :- module(talk, [speaks/2, talkswith/2]).
 
 speaks(allen, russian).

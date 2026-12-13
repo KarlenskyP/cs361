@@ -1,4 +1,4 @@
-% Topic 08: the cut and bubble sort.  Source: Prolog slides 41-42.
+% Topic 08: the cut and bubble sort.  
 :- module(cut_demo, [f_cut/2, bsort/2]).
 :- use_module(library(lists)).     % append/3 for bsort
 
