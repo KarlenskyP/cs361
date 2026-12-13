@@ -14,8 +14,7 @@ fun doubleall(L) =
   if L=[] then []
   else (2*hd(L))::doubleall(tl(L));
 
-(* Slide 35: reverse using @ and if/else. Needs an equality type
-   (''a); it cannot be used on a real list. *)
+(* Slide 35: reverse *)
 fun reverse_if(L) =
   if L = nil then nil
   else reverse_if(tl(L)) @ [hd(L)];
