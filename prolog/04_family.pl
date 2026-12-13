@@ -1,6 +1,5 @@
 % Topic 04: logic program with variables (British royal family).
-% p(X,Y): X is a parent of Y.
-% g(X,Y): X is a grandparent of Y.
+
 :- module(family, [p/2, g/2]).
 
 p(edward7, george5).
