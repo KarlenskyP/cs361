@@ -1,5 +1,5 @@
 (* Topic 05: higher-order, curried and partially applied functions.
-   Source: SML slides 41-44. *)
+    *)
 
 fun double(x) = 2*x;   (* repeated from topic 01 so this file stands alone *)
 

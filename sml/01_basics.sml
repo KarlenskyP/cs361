@@ -1,5 +1,5 @@
 (* Topic 01: expressions, values, simple types, functions, recursion, evaluation.
-   Source: SML slides 7, 13-21.  Run order: this file has no dependencies. *)
+    *)
 
 (* Binding names to values (slide 16) *)
 val three = 3;

@@ -1,5 +1,4 @@
-(* Topic 07: binary trees, lookup, traversals, exceptions.
-   Source: SML slides 48-55. *)
+(* Topic 07: binary trees, lookup, traversals, exceptions.*)
 
 datatype 'a BinaryTree = btempty
                        | bt of 'a * 'a BinaryTree * 'a BinaryTree;

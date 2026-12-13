@@ -1,7 +1,4 @@
-(* Topic 03: lists and operations on lists. Source: SML slides 24-36.
-   Built-ins used in the slides: hd, tl, ::, @, =, nil.
-   NOTE: reverse is named reverse_if here because slide 35 (if/else version)
-   and slide 38 (pattern version) both call it reverse. *)
+(* Topic 03: lists and operations on lists.  *)
 
 (* Slide 31: concatenation *)
 fun concat(x,y) = if x=[] then y

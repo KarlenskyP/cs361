@@ -1,4 +1,4 @@
-(* Topic 06: datatypes - natural numbers. Source: SML slides 45-47. *)
+(* Topic 06: datatypes - natural numbers.  *)
 datatype Nat = Zero | Suc of Nat;
 
 fun plus n Zero = n

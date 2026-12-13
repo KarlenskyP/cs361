@@ -1,4 +1,4 @@
-(* Topic 04: pattern matching. Source: SML slides 37-40. *)
+(* Topic 04: pattern matching.  *)
 
 (* Slide 38: reverse by patterns (slide name: reverse) *)
 fun reverse_pat(nil) = nil
