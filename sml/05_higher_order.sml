@@ -4,7 +4,7 @@ fun double(x) = 2*x;   (* repeated from topic 01 so this file stands alone *)
 
 fun square(x) = (x:int)*x;
 
-(* Slide 41: apply f to every element (the slides' version of map) *)
+(* Slide 41: apply f to every element *)
 fun apply(f,L) =
   if (L=[]) then []
   else f(hd(L))::(apply(f,tl(L)));
