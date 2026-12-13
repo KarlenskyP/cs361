@@ -1,0 +1,420 @@
+Standard ML of New Jersey [Version 2026.3; 64-bit; October 19, 2026]
+[opening test_all.sml]
+val passed = ref 0 : int ref
+val failed = ref 0 : int ref
+val section = <fn> : string -> unit
+val check = <fn> : string -> bool -> unit
+val raises = <fn> : string -> (unit -> 'a) -> unit
+val near = <fn> : real * real -> bool
+val realListEq = <fn> : real list * real list -> bool
+val cross = <fn> : 'a list * 'b list -> ('a * 'b) list
+val samples = [[],[1],[1,2],[3,1,2],[5,5,5],[9,8,7,6,5,4,3,2,1,0],[1,2,3,4,5,6,7,8,9,10]]
+  : int list list
+val isort = <fn> : int list -> int list
+val summary = <fn> : unit -> 'a
+[opening 01_basics.sml]
+val three = 3 : int
+val five = 5 : int
+val double = <fn> : int -> int
+val max = <fn> : int * int * int -> int
+val factorial = <fn> : int -> int
+val gcd = <fn> : int * int -> int
+val f = <fn> : real * real -> real
+val constOne = <fn> : 'a -> int
+val it = () : unit
+
+=== 01 basics: values, functions, recursion, evaluation ===
+val it = () : unit
+  PASS  3+2 = 5
+val it = () : unit
+  PASS  val three + val five = 8
+val it = () : unit
+  PASS  sqrt 2.0 is about 1.41421356237
+val it = () : unit
+  PASS  not(true) = false
+val it = () : unit
+  PASS  true andalso false = false
+val it = () : unit
+  PASS  true orelse false = true
+val it = () : unit
+  PASS  negative int literal ~12
+val it = () : unit
+  PASS  double(222) = 444
+val it = () : unit
+  PASS  double(0) = 0
+val it = () : unit
+  PASS  double(~5) = ~10
+val it = () : unit
+  PASS  max(3,2,2) = 3
+val it = () : unit
+  PASS  max(1,5,3) = 5
+val it = () : unit
+  PASS  max(1,2,9) = 9
+val it = () : unit
+  PASS  max(4,4,4) = 4
+val it = () : unit
+  PASS  max agrees with Int.max on grid
+val it = () : unit
+  PASS  factorial(0) = 1
+val it = () : unit
+  PASS  factorial(5) = 120
+val it = () : unit
+  PASS  factorial(10) = 3628800
+val it = () : unit
+  PASS  factorial(20) = 2432902008176640000
+val it = () : unit
+  PASS  gcd(12,30) = 6
+val it = () : unit
+  PASS  gcd(1,20) = 1
+val it = () : unit
+  PASS  gcd(126,2357) = 1
+val it = () : unit
+  PASS  gcd(125,56345) = 5
+val it = () : unit
+  PASS  gcd(n,n) = n
+val it = () : unit
+  PASS  gcd symmetric, divides both (1..15 grid)
+val it = () : unit
+  PASS  f(2.0,3.0) = 8.5
+val it = () : unit
+  PASS  f(0.0,0.0) = 1.5
+val it = () : unit
+  PASS  eager evaluation: unused argument is still evaluated
+val it = () : unit
+  PASS  constOne 5 = 1
+val it = () : unit
+[opening 02_tuples.sml]
+val t1 = (1,2,3) : int * int * int
+val t2 = (4,(5.0,6)) : int * (real * int)
+val t3 = (7,8.0,"nine") : int * real * string
+val it = () : unit
+
+=== 02 tuples ===
+val it = () : unit
+  PASS  #1 t1 = 1
+val it = () : unit
+  PASS  #2 t1 = 2
+val it = () : unit
+  PASS  #3 t1 = 3
+val it = () : unit
+  PASS  #1 t2 = 4
+val it = () : unit
+  PASS  #1 (#2 t2) = 5.0
+val it = () : unit
+  PASS  #2 (#2 t2) = 6
+val it = () : unit
+  PASS  #1 t3 = 7
+val it = () : unit
+  PASS  #2 t3 = 8.0
+val it = () : unit
+  PASS  #3 t3 = nine
+val it = () : unit
+  PASS  int tuples compare with =
+val it = () : unit
+[opening 03_lists.sml]
+03_lists.sml:4.23 Warning: calling polyEqual
+val concat = <fn> : ''a list * ''a list -> ''a list
+03_lists.sml:9.8 Warning: calling polyEqual
+val length = <fn> : ''a list -> int
+val doubleall = <fn> : int list -> int list
+03_lists.sml:20.8 Warning: calling polyEqual
+val reverse_if = <fn> : ''a list -> ''a list
+val it = () : unit
+
+=== 03 lists ===
+val it = () : unit
+  PASS  hd [1,2,3] = 1
+val it = () : unit
+  PASS  tl [1,2,3] = [2,3]
+val it = () : unit
+  PASS  hd [[1,2],[3]] = [1,2]
+val it = () : unit
+  PASS  tl [[1,2],[3]] = [[3]]
+val it = () : unit
+  PASS  hd [] raises
+val it = () : unit
+  PASS  tl [] raises
+val it = () : unit
+  PASS  5::[] = [5]
+val it = () : unit
+  PASS  1::[2,3] = [1,2,3]
+val it = () : unit
+  PASS  [1,2]::[[3],[4,5,6,7]]
+val it = () : unit
+  PASS  [1,2,3] = 1::[2,3]
+val it = () : unit
+  PASS  [1,2,3] = [1,2,3]
+val it = () : unit
+  PASS  [1,2] = [2,1] is false
+val it = () : unit
+  PASS  tl [1] = []
+val it = () : unit
+  PASS  [1,2] <> [1,2,3]
+val it = () : unit
+  PASS  @ operator
+val it = () : unit
+  PASS  concat([1,2],[3]) = [1,2,3]
+val it = () : unit
+  PASS  concat([1,2],[3,4,5])
+val it = () : unit
+  PASS  concat([],[1,2]) = [1,2]
+val it = () : unit
+  PASS  concat([1,2],[]) = [1,2]
+val it = () : unit
+  PASS  concat([],[]) = []
+val it = () : unit
+  PASS  concat agrees with @ on all sample pairs
+val it = () : unit
+  PASS  length [1,2,3] = 3
+val it = () : unit
+  PASS  length [[5],[4],[3],[2,1]] = 4
+val it = () : unit
+  PASS  length [] = 0
+val it = () : unit
+  PASS  length(concat(a,b)) = length a + length b
+val it = () : unit
+  PASS  length agrees with List.length
+val it = () : unit
+  PASS  doubleall [1,3,5,7] = [2,6,10,14]
+val it = () : unit
+  PASS  doubleall [] = []
+val it = () : unit
+  PASS  doubleall agrees with map
+val it = () : unit
+  PASS  reverse_if [1,2,3] = [3,2,1]
+val it = () : unit
+  PASS  reverse_if nil = nil
+val it = () : unit
+  PASS  reverse_if (reverse_if l) = l
+val it = () : unit
+  PASS  reverse_if agrees with built-in rev
+val it = () : unit
+  PASS  length (reverse_if l) = length l
+val it = () : unit
+[opening 04_pattern_matching.sml]
+val reverse_pat = <fn> : 'a list -> 'a list
+val fact = <fn> : int -> int
+val reverse1 = <fn> : 'a list -> 'a list
+val it = () : unit
+
+=== 04 pattern matching ===
+val it = () : unit
+  PASS  reverse_pat [1,2,3] = [3,2,1]
+val it = () : unit
+  PASS  reverse_pat nil = nil
+val it = () : unit
+  PASS  reverse_pat agrees with rev
+val it = () : unit
+  PASS  reverse_pat agrees with reverse_if
+val it = () : unit
+  PASS  fact 0 = 1
+val it = () : unit
+  PASS  fact 5 = 120
+val it = () : unit
+  PASS  fact agrees with product 1..n for n = 0..12
+val it = () : unit
+  PASS  reverse1 on ints
+val it = () : unit
+  PASS  reverse1 on REALS (needs no equality type)
+val it = () : unit
+  PASS  reverse1 on strings
+val it = () : unit
+  PASS  reverse1 nil
+val it = () : unit
+  PASS  reverse1 agrees with rev
+val it = () : unit
+[opening 05_higher_order.sml]
+val double = <fn> : int -> int
+val square = <fn> : int -> int
+05_higher_order.sml:10.8 Warning: calling polyEqual
+val apply = <fn> : (''a -> 'b) * ''a list -> 'b list
+val exp = <fn> : int * int -> int
+val exp1 = <fn> : int -> int -> int
+val powersOf3 = <fn> : int -> int
+val powersOf10 = <fn> : int -> int
+val it = () : unit
+
+=== 05 higher-order and curried functions ===
+val it = () : unit
+  PASS  square 7 = 49
+val it = () : unit
+  PASS  apply(square,[2,3,4]) = [4,9,16]
+val it = () : unit
+  PASS  apply(double,[1,3,5,7])
+val it = () : unit
+  PASS  apply(f,[]) = []
+val it = () : unit
+  PASS  apply with anonymous function
+val it = () : unit
+  PASS  apply agrees with built-in map
+val it = () : unit
+  PASS  map square [1,2,3] = [1,4,9]
+val it = () : unit
+  PASS  exp(2,10) = 1024
+val it = () : unit
+  PASS  exp(5,0) = 1
+val it = () : unit
+  PASS  exp1 2 10 = 1024
+val it = () : unit
+  PASS  exp1 (curried) = exp (tupled) on grid
+val it = () : unit
+  PASS  powersOf3 4 = 81
+val it = () : unit
+  PASS  powersOf3 0 = 1
+val it = () : unit
+  PASS  powersOf10 3 = 1000
+val it = () : unit
+  PASS  apply powersOf3 [0,1,2,3] = [1,3,9,27]
+val it = () : unit
+[opening 06_datatypes.sml]
+datatype Nat = Suc of Nat | Zero
+val plus = <fn> : Nat -> Nat -> Nat
+val times = <fn> : Nat -> Nat -> Nat
+val natint = <fn> : Nat -> int
+val intnat = <fn> : int -> Nat
+val it = () : unit
+
+=== 06 datatypes: Nat ===
+val it = () : unit
+val nums = [0,1,2,3,4,5,6] : int list
+val one = Suc Zero : Nat
+  PASS  plus 1 1 = 2
+val it = () : unit
+  PASS  times 1 1 = 1
+val it = () : unit
+  PASS  natint 3
+val it = () : unit
+  PASS  natint Zero = 0
+val it = () : unit
+  PASS  intnat 3
+val it = () : unit
+  PASS  intnat 0 = Zero
+val it = () : unit
+  PASS  natint (intnat n) = n for 0..6
+val it = () : unit
+  PASS  plus matches + on 0..6 grid
+val it = () : unit
+  PASS  times matches * on 0..6 grid
+val it = () : unit
+  PASS  plus is commutative on grid
+val it = () : unit
+  PASS  times by Zero is Zero
+val it = () : unit
+  PASS  plus Zero n = n
+val it = () : unit
+[opening 07_binary_trees.sml]
+datatype 'a BinaryTree = bt of 'a * 'a BinaryTree * 'a BinaryTree | btempty
+val left_subtree = <fn> : 'a BinaryTree -> 'a BinaryTree
+val right_subtree = <fn> : 'a BinaryTree -> 'a BinaryTree
+exception label_has_nil_argument
+val label = <fn> : 'a BinaryTree -> 'a
+val lookup = <fn> : int BinaryTree * int -> bool
+val inorder = <fn> : 'a BinaryTree -> 'a list
+val preorder = <fn> : 'a BinaryTree -> 'a list
+val postorder = <fn> : 'a BinaryTree -> 'a list
+val Tree =
+  bt
+    (2,btempty,
+     bt (3,btempty,bt (7,bt (6,bt (5,btempty,btempty),btempty),bt (8,btempty,btempty))))
+  : int BinaryTree
+val Tree1 = bt (3,btempty,btempty) : int BinaryTree
+val Tree2 = bt (5,bt (1,btempty,btempty),btempty) : int BinaryTree
+val Tree3 = bt (7,bt (4,btempty,btempty),bt (12,btempty,btempty)) : int BinaryTree
+val Tree4 =
+  bt
+    ("*",
+     bt
+       ("/",bt ("-",bt ("7",btempty,btempty),bt ("a",btempty,btempty)),
+        bt ("5",btempty,btempty)),
+     bt
+       ("exp",bt ("+",bt ("a",btempty,btempty),bt ("b",btempty,btempty)),
+        bt ("3",btempty,btempty))) : string BinaryTree
+val Expression =
+  bt
+    ("+",
+     bt
+       ("*",bt ("+",bt ("2",btempty,btempty),bt ("5",btempty,btempty)),
+        bt ("*",bt ("3",btempty,btempty),bt ("4",btempty,btempty))),
+     bt ("*",bt ("1",btempty,btempty),bt ("6",btempty,btempty))) : string BinaryTree
+val evalExpr = <fn> : string BinaryTree -> int
+val insert = <fn> : int * int BinaryTree -> int BinaryTree
+val it = () : unit
+
+=== 07 binary trees ===
+val it = () : unit
+  PASS  lookup(Tree,6) = true
+val it = () : unit
+  PASS  lookup(Tree,1) = false
+val it = () : unit
+  PASS  lookup(Tree,9) = false
+val it = () : unit
+  PASS  lookup(Tree,8) = true
+val it = () : unit
+  PASS  lookup(btempty,6) = false
+val it = () : unit
+  PASS  lookup(Tree1,3)
+val it = () : unit
+  PASS  lookup(Tree3,12)
+val it = () : unit
+  PASS  lookup(Tree3,5) = false
+val it = () : unit
+  PASS  label Tree = 2
+val it = () : unit
+  PASS  label Tree1 = 3
+val it = () : unit
+  PASS  left_subtree Tree = btempty
+val it = () : unit
+  PASS  label (right_subtree Tree) = 3
+val it = () : unit
+  PASS  right_subtree btempty = btempty
+val it = () : unit
+  PASS  left_subtree btempty = btempty
+val it = () : unit
+  PASS  label (left_subtree Expression) = *
+val it = () : unit
+  PASS  label btempty raises label_has_nil_argument
+val it = () : unit
+  PASS  inorder Tree
+val it = () : unit
+  PASS  preorder Tree
+val it = () : unit
+  PASS  postorder Tree
+val it = () : unit
+  PASS  inorder btempty = []
+val it = () : unit
+  PASS  inorder Tree3 = [4,7,12]
+val it = () : unit
+  PASS  preorder Tree2 = [5,1]
+val it = () : unit
+  PASS  postorder Tree1 = [3]
+val it = () : unit
+  PASS  inorder Expression
+val it = () : unit
+  PASS  preorder Expression
+val it = () : unit
+  PASS  postorder Expression
+val it = () : unit
+  PASS  preorder Tree4 starts with root *
+val it = () : unit
+  PASS  inorder Tree4 has 11 nodes
+val it = () : unit
+  PASS  traversals are permutations of each other (Tree)
+val it = () : unit
+  PASS  evalExpr Expression = (2+5)*(3*4)+(1*6) = 90
+val it = () : unit
+  PASS  evalExpr single leaf
+val it = () : unit
+  PASS  evalExpr rejects unsupported operator
+val it = () : unit
+val lists = [[5,3,8,1,4,7,9],[1,2,3,4,5],[5,4,3,2,1],[2],[],[4,4,2,2]] : int list list
+val build = <fn> : int list -> int BinaryTree
+  PASS  inorder of a BST built by insert is sorted
+val it = () : unit
+  PASS  lookup finds every inserted element
+val it = () : unit
+  PASS  lookup rejects a missing element
+val it = () : unit
+test_all.sml:284.1-284.11 Warning: type vars not generalized because of
+   value restriction are instantiated to dummy types (X1,X2,...)
+
+TOTAL: 147 passed, 0 failed
